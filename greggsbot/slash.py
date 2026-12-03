@@ -7,6 +7,7 @@ from typing import Literal, Optional
 import discord
 from discord import app_commands
 
+from .modules.bobz import BobzModule
 from .modules.dmlog import PingModule
 from .modules.eightball import EightBallModule
 from .modules.gamble import GambleModule
@@ -88,6 +89,10 @@ def register(bot):
     @command(PingModule, "ping", "Check the bot is awake")
     async def ping(interaction: discord.Interaction):
         await run(interaction, found[PingModule], "ping")
+
+    @command(BobzModule, "bobz", "Which class Bobz is rerolling to this patch")
+    async def bobz(interaction: discord.Interaction):
+        await run(interaction, found[BobzModule], "bobz")
 
     @command(WowTokenModule, "token", "Find out how shite value WoW Tokens are")
     async def token(interaction: discord.Interaction):

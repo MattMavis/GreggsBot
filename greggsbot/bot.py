@@ -6,6 +6,7 @@ import discord
 
 from .modules.ai import AiModule
 from .modules.base import is_admin
+from .modules.bobz import BobzModule
 from .modules.dmlog import DmLogModule, PingModule
 from .modules.eightball import EightBallModule
 from .modules.gamble import GambleModule
@@ -68,6 +69,7 @@ class GreggsBot(discord.Client):
             WarcraftLogsModule(self),
             PingModule(self),
             GambleModule(self),
+            BobzModule(self),
         ]
         if self.resources is not None:
             self.modules += [EightBallModule(self), PastaModule(self), QuickLinksModule(self)]
