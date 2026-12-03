@@ -39,7 +39,7 @@ Every command works with the prefix (`!roll`) and as a slash command (`/roll`). 
 | Raid officers | `!reminders off 17/11`, `!raidtest`, `!raidtest cancel`, `!raidmessage hour <text>` | `WOWUTILS_KEY` |
 | Loot council | `!lootcouncil status`; officers: `!lootcouncil [2]`, `undo`, `reset` | `WOWUTILS_KEY` |
 | Gambling | `!points`, `!daily`, `!leaderboard`, `!give @user 50`, `!coinflip 50 tails`, `!slots 50`, `!deathroll @user 100` | - |
-| Other | `!bobz` (Bobz's class this patch), `!ping`, `!ghelp`, direct messages to the bot | `DM_LOG_CHANNEL` for DMs |
+| Other | `!bobz` (Bobz's class this patch; officers: `!bobz reroll|undo|set 12`), `!ping`, `!ghelp`, direct messages to the bot | `DM_LOG_CHANNEL` for DMs |
 
 Officer commands need a role named `Officer` or `Greggs Bot Maintainer`, or the Manage Server permission.
 
@@ -76,6 +76,7 @@ Raids (all need `WOWUTILS_KEY`):
 
 - `state/raid_reminders.json` - reminders already sent, muted nights.
 - `state/loot_council.json` - who has had a loot council turn this round.
+- `state/bobz.json` - Bobz's confirmed reroll count.
 - `state/points.json` - gambling points. They are worth nothing.
 - `messages/raid_day.txt`, `messages/raid_hour.txt` - reminder wording set with `!raidmessage`.
 - `log/out.log` - the log (also printed to the console).

@@ -91,8 +91,14 @@ def register(bot):
         await run(interaction, found[PingModule], "ping")
 
     @command(BobzModule, "bobz", "Which class Bobz is rerolling to this patch")
-    async def bobz(interaction: discord.Interaction):
-        await run(interaction, found[BobzModule], "bobz")
+    @app_commands.describe(action="Officers: count a confirmed reroll, undo one, or set the count", count="For set")
+    async def bobz(
+        interaction: discord.Interaction,
+        action: Optional[Literal["reroll", "undo", "set"]] = None,
+        count: Optional[int] = None,
+    ):
+        args = [action] + ([count] if action == "set" and count is not None else []) if action else []
+        await run(interaction, found[BobzModule], "bobz", args)
 
     @command(WowTokenModule, "token", "Find out how shite value WoW Tokens are")
     async def token(interaction: discord.Interaction):
