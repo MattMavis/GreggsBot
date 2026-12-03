@@ -62,7 +62,7 @@ class BobzModule(ResponderModule):
         p = self.config.prefix
         content = (
             "__Description__: Decides which class Bobz is rerolling to this patch, since he can't.\n"
-            f"__Usage__: `{p}bobz`\n"
+            f"__Usage__: `{p}bobz`, `{p}bobz count` for his confirmed rerolls\n"
             f"__Officers__: `{p}bobz reroll` when he confirms another one, `{p}bobz undo`, `{p}bobz set 12`"
         )
         return self.name, content
@@ -79,9 +79,12 @@ class BobzModule(ResponderModule):
             spec = random.choice(SPECS[cls])
             text = (
                 f"🎲 {random.choice(OPENERS)} <@{BOBZ}> is rolling **{spec} {cls}**.\n"
-                f"{random.choice(VERDICTS)}\n{self.count_line()}"
+                f"{random.choice(VERDICTS)}"
             )
             await message.reply(text, allowed_mentions=NOBODY)
+            return
+        if action == "count":
+            await message.reply(f"<@{BOBZ}>: {self.count_line()}", allowed_mentions=NOBODY)
             return
 
         if not can_manage(message.author):
@@ -98,7 +101,7 @@ class BobzModule(ResponderModule):
             reply = f"Reroll count set to **{self.rerolls}**. History has been rewritten, much like his character list."
         else:
             p = self.config.prefix
-            await message.reply(f"Usage: `{p}bobz`, or officers: `{p}bobz reroll`, `{p}bobz undo`, `{p}bobz set 12`")
+            await message.reply(f"Usage: `{p}bobz`, `{p}bobz count`, or officers: `{p}bobz reroll`, `{p}bobz undo`, `{p}bobz set 12`")
             return
         save_json(STATE_FILE, {"rerolls": self.rerolls})
         await message.reply(reply, allowed_mentions=NOBODY)
